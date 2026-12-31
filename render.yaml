@@ -1,0 +1,41 @@
+# Optional initial provisioning only. Prefer the manual dashboard guide for an existing database.
+# One backend process. Confirm availability and zero cost in the preview before applying.
+databases:
+  - name: briefready-db
+    region: singapore
+    plan: free
+    ipAllowList: []
+services:
+  - type: web
+    name: briefready-api
+    region: singapore
+    runtime: python
+    plan: free
+    rootDir: backend
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt && python -m pip check
+    startCommand: python -m app.release
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: briefready-db
+          property: connectionString
+      - key: COOKIE_SECURE
+        value: "true"
+      # During provisioning enter bootstrap for ALLOWED_ORIGINS and false for AI_ENABLED.
+      # sync:false leaves subsequent activation and secret management in Render.
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: AI_ENABLED
+        sync: false
+      - key: AI_PROVIDER
+        value: adaption
+      - key: AI_MODEL
+        sync: false
+      - key: AI_MAX_RETRIES
+        value: "0"
