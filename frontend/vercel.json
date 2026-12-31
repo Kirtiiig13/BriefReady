@@ -5,7 +5,7 @@
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://api.invalid/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://briefready-4zb8.onrender.com/api/:path*" },
     { "source": "/review", "destination": "/index.html" },
     { "source": "/app", "destination": "/index.html" },
     { "source": "/app/:path*", "destination": "/index.html" }
